@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giada Silenzii | Psicologa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sage:     #7a9e7e;
+      --sage-lt:  #b5cfb8;
+      --cream:    #f7f3ee;
+      --warm:     #e8e0d5;
+      --bark:     #5c4f3a;
+      --text:     #2e2a24;
+      --muted:    #8a8278;
+      --white:    #ffffff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ─────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem 4vw;
+      background: rgba(247,243,238,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(122,158,126,0.15);
+      transition: box-shadow .3s;
+    }
+    nav.scrolled { box-shadow: 0 4px 30px rgba(0,0,0,.06); }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--bark);
+      letter-spacing: .04em;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--sage); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.4rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: .82rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--bark);
+      transition: color .25s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--sage);
+      transition: width .3s;
+    }
+    .nav-links a:hover { color: var(--sage); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 1.5px;
+      background: var(--bark);
+      transition: all .3s;
+    }
+
+    /* ── HERO ────────────────────────────────────────── */
+    #home {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem 4vw 4rem;
+      gap: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-blob {
+      position: absolute;
+      top: -10%;  right: -8%;
+      width: 55vw; height: 55vw;
+      border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
+      background: radial-gradient(ellipse at 40% 40%, rgba(181,207,184,.35) 0%, rgba(181,207,184,0) 70%);
+      pointer-events: none;
+      animation: blobMove 12s ease-in-out infinite alternate;
+    }
+    @keyframes blobMove {
+      from { transform: scale(1) rotate(0deg); }
+      to   { transform: scale(1.08) rotate(6deg); }
+    }
+
+    .hero-text { position: relative; z-index: 1; }
+
+    .hero-eyebrow {
+      font-size: .75rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--sage);
+      font-weight: 500;
+      margin-bottom: 1.2rem;
+      opacity: 0;
+      animation: fadeUp .8s .2s forwards;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 5vw, 5rem);
+      font-weight: 300;
+      line-height: 1.12;
+      color: var(--bark);
+      margin-bottom: 1.4rem;
+      opacity: 0;
+      animation: fadeUp .8s .35s forwards;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--sage);
+    }
+    .hero-subtitle {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 420px;
+      margin-bottom: .8rem;
+      opacity: 0;
+      animation: fadeUp .8s .5s forwards;
+    }
+    .hero-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--sage);
+      margin: 1.6rem 0 2.2rem;
+      opacity: 0;
+      animation: fadeUp .8s .65s forwards;
+    }
+    .btn {
+      display: inline-block;
+      padding: .9rem 2.4rem;
+      background: var(--sage);
+      color: #fff;
+      text-decoration: none;
+      font-size: .82rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-weight: 500;
+      border-radius: 50px;
+      transition: background .3s, transform .25s, box-shadow .3s;
+      opacity: 0;
+      animation: fadeUp .8s .8s forwards;
+    }
+    .btn:hover {
+      background: var(--bark);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(92,79,58,.2);
+    }
+
+    .hero-image-wrap {
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      animation: fadeIn 1s .5s forwards;
+    }
+    .hero-image-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -14px -14px 14px 14px;
+      border: 1.5px solid rgba(122,158,126,.35);
+      border-radius: 60% 40% 55% 45% / 50% 55% 45% 50%;
+      z-index: -1;
+    }
+    .hero-image-wrap img {
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      border-radius: 55% 45% 50% 50% / 48% 52% 48% 52%;
+      display: block;
+      margin: 0 auto;
+      box-shadow: 0 30px 80px rgba(92,79,58,.18);
+    }
+    /* placeholder when no image */
+    .hero-placeholder {
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 4/5;
+      border-radius: 55% 45% 50% 50% / 48% 52% 48% 52%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, var(--sage-lt) 0%, var(--warm) 100%);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--bark);
+      text-align: center;
+      padding: 2rem;
+      box-shadow: 0 30px 80px rgba(92,79,58,.12);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* ── SECTIONS COMMON ─────────────────────────────── */
+    section { padding: 6rem 4vw; }
+
+    .section-label {
+      font-size: .72rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--sage);
+      font-weight: 500;
+      margin-bottom: .8rem;
+      display: block;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      font-weight: 300;
+      color: var(--bark);
+      margin-bottom: 2rem;
+      line-height: 1.15;
+    }
+    .section-title em { font-style: italic; color: var(--sage); }
+
+    /* ── ABOUT ───────────────────────────────────────── */
+    #about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      background: var(--warm);
+    }
+    .about-image-wrap img {
+      width: 100%;
+      border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(92,79,58,.14);
+      aspect-ratio: 3/4;
+      object-fit: cover;
+    }
+    .about-placeholder {
+      width: 100%;
+      aspect-ratio: 3/4;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, var(--sage-lt), var(--cream));
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: var(--bark);
+      text-align: center;
+      padding: 2rem;
+      box-shadow: 0 20px 60px rgba(92,79,58,.1);
+    }
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+      font-size: .97rem;
+    }
+    .about-text p:first-of-type {
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    /* ── CURRICULUM ──────────────────────────────────── */
+    #resume { background: var(--cream); }
+
+    .resume-tabs {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+    .tab-btn {
+      background: none;
+      border: 1.5px solid var(--sage-lt);
+      padding: .5rem 1.6rem;
+      border-radius: 50px;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .82rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: all .25s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #fff;
+    }
+
+    .timeline { display: none; flex-direction: column; gap: 0; }
+    .timeline.active { display: flex; }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 2rem;
+      padding: 2rem 0;
+      border-bottom: 1px solid rgba(122,158,126,.15);
+      position: relative;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity .5s, transform .5s;
+    }
+    .timeline-item.visible { opacity: 1; transform: translateY(0); }
+
+    .timeline-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: .95rem;
+      color: var(--sage);
+      font-weight: 400;
+      padding-top: .3rem;
+      line-height: 1.4;
+    }
+    .timeline-content h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--bark);
+      margin-bottom: .3rem;
+    }
+    .timeline-content p {
+      font-size: .88rem;
+      color: var(--muted);
+    }
+
+    /* ── SERVICES ────────────────────────────────────── */
+    #service {
+      background: var(--bark);
+    }
+    #service .section-label { color: var(--sage-lt); }
+    #service .section-title { color: var(--cream); }
+    #service .section-subtitle {
+      color: rgba(247,243,238,.6);
+      max-width: 560px;
+      margin-bottom: 3.5rem;
+      font-size: .97rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(181,207,184,.18);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: background .3s, transform .3s, border-color .3s;
+      cursor: default;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .5s, transform .5s, background .3s, border-color .3s;
+    }
+    .service-card.visible { opacity: 1; transform: translateY(0); }
+    .service-card:hover {
+      background: rgba(181,207,184,.1);
+      border-color: rgba(181,207,184,.35);
+      transform: translateY(-4px);
+    }
+
+    .service-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+    .service-card h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: .6rem;
+    }
+    .service-card p {
+      font-size: .86rem;
+      color: rgba(247,243,238,.55);
+      line-height: 1.7;
+    }
+
+    /* ── CTA BAND ────────────────────────────────────── */
+    #cta {
+      background: var(--sage);
+      text-align: center;
+      padding: 5rem 4vw;
+    }
+    #cta .section-title { color: var(--white); margin-bottom: 1rem; }
+    #cta p { color: rgba(255,255,255,.75); margin-bottom: 2.2rem; font-size: 1rem; }
+    .btn-outline {
+      display: inline-block;
+      padding: .9rem 2.6rem;
+      border: 1.5px solid rgba(255,255,255,.7);
+      color: #fff;
+      text-decoration: none;
+      font-size: .82rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      border-radius: 50px;
+      transition: background .3s, border-color .3s;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,.15); border-color: #fff; }
+
+    /* ── FOOTER ──────────────────────────────────────── */
+    footer {
+      background: var(--text);
+      color: rgba(247,243,238,.55);
+      padding: 4rem 4vw 2rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+    .footer-brand .nav-logo { color: var(--cream); display: block; margin-bottom: .8rem; }
+    .footer-brand p { font-size: .86rem; line-height: 1.6; max-width: 280px; }
+
+    footer h5 {
+      font-size: .72rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--sage-lt);
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+    footer ul { list-style: none; }
+    footer ul li { margin-bottom: .5rem; font-size: .86rem; }
+    footer ul li a {
+      color: rgba(247,243,238,.55);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    footer ul li a:hover { color: var(--sage-lt); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: .78rem;
+      flex-wrap: wrap;
+      gap: .5rem;
+    }
+
+    /* ── SCROLL REVEAL ───────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ──────────────────────────────────── */
+    @media (max-width: 800px) {
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--cream); padding: 1.5rem 4vw; border-bottom: 1px solid var(--warm); gap: 1.2rem; }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+
+      #home { grid-template-columns: 1fr; padding-top: 6rem; text-align: center; }
+      .hero-subtitle { margin: 0 auto 0; }
+      .hero-image-wrap { order: -1; }
+      .hero-placeholder { margin: 0 auto; max-width: 300px; }
+
+      #about { grid-template-columns: 1fr; gap: 2.5rem; }
+
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .timeline-item { grid-template-columns: 1fr; gap: .4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a class="nav-logo" href="#home">psicolo<span>.</span>giada</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">Chi sono</a></li>
+      <li><a href="#resume">Curriculum</a></li>
+      <li><a href="#service">Servizi</a></li>
+      <li><a href="#cta">Contatti</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home">
+    <div class="hero-bg-blob"></div>
+
+    <div class="hero-text">
+      <span class="hero-eyebrow">Psicologa Clinica</span>
+      <h1 class="hero-title">
+        Dott.ssa<br>
+        <em>Giada Silenzii</em>
+      </h1>
+      <p class="hero-subtitle">Specializzanda in psicoterapia sistemico-relazionale</p>
+      <p class="hero-quote">🌿 &ldquo;È la relazione che cura&rdquo;</p>
+      <a href="https://forms.gle/errnB51HrjwkfbzR8" class="btn" target="_blank" rel="noopener">Inizia un percorso</a>
+    </div>
+
+    <div class="hero-image-wrap">
+      <!--
+        Per aggiungere la tua foto:
+        1. Carica il file nella cartella del sito (es. images/hero.jpg)
+        2. Sostituisci il div .hero-placeholder con:
+           <img src="images/hero.jpg" alt="Giada Silenzii" />
+      -->
+      <div class="hero-placeholder">
+        Inserisci qui<br>la tua foto
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-image-wrap">
+      <!--
+        Per aggiungere la foto dello studio:
+        <img src="images/studio.jpg" alt="Studio" />
+      -->
+      <div class="about-placeholder">Foto dello studio</div>
+    </div>
+
+    <div class="about-text reveal">
+      <span class="section-label">Il mio approccio</span>
+      <h2 class="section-title">Mi chiamo Giada e sono una psicologa <em>specializzanda</em></h2>
+      <p>
+        Fin dall'inizio del mio percorso di studi, ho sempre creduto che le relazioni giocassero un ruolo fondamentale in ciò che siamo e in come interpretiamo la realtà. Sentirsi soli al mondo ed incompresi, per la nostra psiche, può essere distruttivo.
+      </p>
+      <p>
+        È per questo motivo che uno dei cardini principali del mio lavoro nella stanza di terapia è proprio la relazione terapeutica: credo fortemente che questa sia il primo strumento di cura.
+      </p>
+      <p>
+        Il mio obiettivo è quello di creare uno spazio sicuro ed empatico, in cui la persona possa sentirsi libera di esprimere le proprie emozioni e dove, in un percorso co-costruito, possa accompagnarla alla scoperta del proprio modo di relazionarsi con sé stessa ed il mondo.
+      </p>
+    </div>
+  </section>
+
+  <!-- CURRICULUM -->
+  <section id="resume">
+    <div class="reveal">
+      <span class="section-label">Percorso</span>
+      <h2 class="section-title">Curriculum</h2>
+      <p style="color:var(--muted);max-width:500px;margin-bottom:2.5rem;font-size:.97rem;">
+        Il percorso di formazione di una psicologa non finisce mai, ma queste sono le tappe principali del mio viaggio finora…
+      </p>
+    </div>
+
+    <div class="resume-tabs">
+      <button class="tab-btn active" data-tab="education">Formazione</button>
+      <button class="tab-btn" data-tab="experience">Esperienze</button>
+    </div>
+
+    <div class="timeline active" id="education">
+      <div class="timeline-item">
+        <div class="timeline-date">2025 — in corso</div>
+        <div class="timeline-content">
+          <h4>Scuola di specializzazione in Psicoterapia Sistemico-Relazionale</h4>
+          <p>Istituto di Psicoterapia Relazionale (IPR) di Rimini</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">2020 — 2022</div>
+        <div class="timeline-content">
+          <h4>Laurea Magistrale in Psicologia Clinica</h4>
+          <p>Alma Mater Studiorum — Università di Bologna</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">2017 — 2020</div>
+        <div class="timeline-content">
+          <h4>Laurea in Scienze e Tecniche Psicologiche</h4>
+          <p>Alma Mater Studiorum — Università di Bologna</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline" id="experience">
+      <div class="timeline-item">
+        <div class="timeline-date">2025 — in corso</div>
+        <div class="timeline-content">
+          <h4>Educatrice in comunità psichiatrica</h4>
+          <p>Provincia di Forlì-Cesena</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">2025 — in corso</div>
+        <div class="timeline-content">
+          <h4>Tirocinio di specializzazione — Consultorio Familiare</h4>
+          <p>AUSL Romagna</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">2023 — 2025</div>
+        <div class="timeline-content">
+          <h4>Educatrice in comunità madre-bambino per donne vittime di violenza</h4>
+          <p>Provincia di Forlì-Cesena</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">2022 — 2023</div>
+        <div class="timeline-content">
+          <h4>Tirocinio 750 ore in Consultorio Familiare</h4>
+          <p>AUSL Romagna</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">2019 — 2020</div>
+        <div class="timeline-content">
+          <h4>Tirocinio 150 ore — Laboratorio di Psicologia Sociale</h4>
+          <p>Alma Mater Studiorum — Università di Bologna</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="service">
+    <span class="section-label">Cosa offro</span>
+    <h2 class="section-title" style="color:var(--cream);">Come posso <em style="color:var(--sage-lt);">aiutarti</em></h2>
+    <p class="section-subtitle">
+      Offro consulenze individuali e di coppia per adolescenti, giovani adulti e adulti per affrontare insieme le seguenti tematiche:
+    </p>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🌱</div>
+        <h4>Sostegno psicologico e benessere</h4>
+        <p>Insieme possiamo lavorare per comprendere e affrontare momenti di difficoltà e disagio psicologico, per migliorare il tuo benessere e la qualità di vita.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🪞</div>
+        <h4>Autostima e autoaccettazione</h4>
+        <p>Lavoriamo insieme per portare alla luce le tue risorse e potenzialità, migliorare l'autostima e il tuo modo di relazionarti con te stesso.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔥</div>
+        <h4>Stress e burnout</h4>
+        <p>Uno spazio di supporto per affrontare lo stress in momenti difficili e per prevenire il burnout, con un approccio integrato da tecniche di mindfulness.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔄</div>
+        <h4>Cambiamenti di vita</h4>
+        <p>Affrontiamo insieme cambiamenti significativi — trasferimenti, cambiamenti lavorativi — sviluppando resilienza e capacità di adattamento.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">☁️</div>
+        <h4>Disturbi d'ansia e dell'umore</h4>
+        <p>Sostegno psicologico per ansia, attacchi di panico, depressione e disturbi dell'umore, con la possibilità di collaborare con colleghi specializzati.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💚</div>
+        <h4>Difficoltà relazionali e di coppia</h4>
+        <p>Spazio di ascolto per difficoltà relazionali, conflitti e crisi di coppia, per facilitare la comunicazione e comprendere dinamiche disfunzionali.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏠</div>
+        <h4>Supporto alla genitorialità</h4>
+        <p>Supporto e consulenza per genitori e figli, per affrontare le difficoltà legate alla crescita e alla comunicazione, soprattutto in adolescenza.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🕊️</div>
+        <h4>Elaborazione del lutto</h4>
+        <p>Insieme possiamo affrontare il lutto e la perdita di una persona cara, per elaborare il dolore e riportare in equilibrio la tua vita.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta">
+    <h2 class="section-title">Iniziamo un percorso <em style="color:rgba(255,255,255,.7)">insieme</em></h2>
+    <p>Prenota un primo incontro conoscitivo. Il primo passo è sempre il più importante.</p>
+    <a href="https://forms.gle/errnB51HrjwkfbzR8" class="btn-outline" target="_blank" rel="noopener">Prenota un incontro</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="nav-logo" href="#home">psicolo<span style="color:var(--sage)">.</span>giada</a>
+        <p>Psicologa clinica specializzanda in psicoterapia sistemico-relazionale. P.IVA 02095250474</p>
+      </div>
+      <div>
+        <h5>Social</h5>
+        <ul>
+          <li><a href="https://www.instagram.com/psicolo.giada" target="_blank" rel="noopener">📷 psicolo.giada</a></li>
+          <li><a href="https://www.linkedin.com/in/giada-silenzii-8006a3178/" target="_blank" rel="noopener">💼 LinkedIn</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contatti</h5>
+        <ul>
+          <li><a href="tel:+393534901980">📞 353 490 1980</a></li>
+          <li><a href="mailto:giadasilenzii.psi@gmail.com">✉️ giadasilenzii.psi<br>@gmail.com</a></li>
+          <li style="margin-top:.8rem;"><a href="https://www.ordinepsicologier.it/it/albo/11714a-giada-silenzii" target="_blank" rel="noopener">🔖 Iscrizione all'albo</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Giada Silenzii — Tutti i diritti riservati</span>
+      <span>P.IVA 02095250474</span>
+    </div>
+  </footer>
+
+  <script>
+    // Nav scroll shadow
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // Hamburger
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.timeline').forEach(t => t.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+        observeItems();
+      });
+    });
+
+    // Scroll reveal
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+    }, { threshold: 0.12 });
+
+    function observeItems() {
+      document.querySelectorAll('.reveal, .timeline-item, .service-card').forEach(el => {
+        revealObserver.observe(el);
+      });
+    }
+    observeItems();
+  </script>
+</body>
+</html>
